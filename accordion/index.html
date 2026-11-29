@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | FAQ accordion</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      @font-face {
+        font-family: "Work Sans";
+        src: url("assets/fonts/WorkSans-VariableFont_wght.ttf")
+          format("truetype");
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100dvh;
+        margin: 0;
+        background-color: hsl(275, 100%, 97%); /* Светлый фон из макета */
+        color: hsl(292, 42%, 14%);
+                font-family: "Work Sans", sans-serif;
+      }
+      .attribution {
+        font-size: 0.6875rem;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+
+      .title {
+        font-family: "Work Sans", sans-serif;
+        font-size: 3rem;
+      }
+
+      header {
+        height: 320px;
+        background-image: url(assets/images/background-pattern-desktop.svg);
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      summary {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+
+      }
+
+      summary:hover {
+        color: hsl(281, 83%, 54%);
+      }
+
+      summary::after {
+        content: "";
+        background-image: url(assets/images/icon-plus.svg);
+        width: 32px;
+        height: 32px;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details[open] summary::after {
+        content: "";
+        background-image: url(assets/images/icon-minus.svg);
+      }
+
+      details p {
+        font-family: "Worl Sans", sans-serif;
+      }
+
+      .accordeon {
+        max-width: 860px;
+        width: 90%;
+        margin: -100px auto 0 auto;
+        border-radius: 1rem;
+
+        background: #fff;
+        padding: 2rem;
+        box-shadow: 0 0 2px 2px rgb(0 0 0 / 0.2);
+      }
+      .accordeon__top {
+        display: flex;
+        gap: 1rem;
+      }
+      .faq {
+        border-top: 1px solid rgb(0 0 0 / 0.05);
+        border-bottom: 1px solid rgb(0 0 0 / 0.05);
+        padding: 1.5rem;
+      }
+      .faq:first-of-type {
+        border-top: 0px;
+      }
+      .faq:last-child {
+        border-bottom: 0px;
+      }
+
+      @media (width < 577px) {
+        header{
+          background-image: url(assets/images/background-pattern-mobile.svg);
+          height: 232px;
+        }
+        .accordeon {
+          padding: 1rem;
+        }
+        .faq {
+          padding: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="header"></header>
+
+      <div class="accordeon">
+        <div class="accordeon__top">
+          <img src="assets/images/icon-star.svg" alt="" />
+          <h1 class="title">FAQs</h1>
+        </div>
+
+        <details class="faq faq-1" name="faq" open>
+          <summary>What is Frontend Mentor, and how will it help me?</summary>
+          <p>
+            Frontend Mentor offers realistic coding challenges to help
+            developers improve their frontend coding skills with projects in
+            HTML, CSS, and JavaScript. It's suitable for all levels and ideal
+            for portfolio building.
+          </p>
+        </details>
+
+        <details class="faq faq-2" name="faq">
+          <summary>Is Frontend Mentor free?</summary>
+          <p>
+            Yes, Frontend Mentor offers both free and premium coding challenges,
+            with the free option providing access to a range of projects
+            suitable for all skill levels.
+          </p>
+        </details>
+
+        <details class="faq faq-3" name="faq">
+          <summary>Can I use Frontend Mentor projects in my portfolio?</summary>
+          <p>
+            Yes, you can use projects completed on Frontend Mentor in your
+            portfolio. It's an excellent way to showcase your skills to
+            potential employers!
+          </p>
+        </details>
+
+        <details class="faq faq-4" name="faq">
+          <summary>
+            How can I get help if I'm stuck on a Frontend Mentor challenge?
+          </summary>
+          <p>
+            The best place to get help is inside Frontend Mentor's Discord
+            community. There's a help channel where you can ask questions and
+            seek support from other community members.
+          </p>
+        </details>
+      </div>
+    </main>
+
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">magazila</a>.
+    </footer>
+  </body>
+</html>
