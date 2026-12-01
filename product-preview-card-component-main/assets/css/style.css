@@ -1,0 +1,180 @@
+:root {
+  --color-green-500: hsl(158, 36%, 37%);
+  --color-green-700: hsl(158, 42%, 18%);
+
+  --color-black: hsl(212, 21%, 14%);
+  --color-grey: hsl(228, 12%, 48%);
+  --color-cream: hsl(30, 38%, 92%);
+  --color-white: hsl(0, 0%, 100%);
+
+  --color-bg: var(--color-cream);
+  --color-text: var(--color-grey);
+  --color-heading: var(--color-black);
+  --color-price: var(--color-green-500);
+  --color-price-old: var(--color-grey);
+  --color-button: var(--color-green-500);
+  --color-button-hover: var(--color-green-700);
+  --color-card-bg: var(--color-white);
+
+  --font-body: "Montserrat", sans-serif;
+  --font-heading: "Fraunces", serif;
+
+  --fw-regular: 500;
+  --fw-bold: 700;
+
+  --fs-body: 14px;
+
+  --bp-mobile: 375px;
+  --bp-desktop: 1440px;
+  --container-max-width: 1440px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  display: flex;
+  align-items: center;
+}
+
+main {
+  flex: 1;
+}
+
+/* Заголовки — Fraunces 700 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  line-height: 1.1;
+}
+
+/* Кнопки-CTA */
+.button-primary {
+  font-family: var(--font-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  background-color: var(--color-button);
+  border: none;
+  transition: background-color 0.25s ease;
+  cursor: pointer;
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  background-color: var(--color-button-hover);
+}
+
+/* Старая цена (зачёркнутая) */
+.price-old {
+  color: var(--color-price-old);
+  text-decoration: line-through;
+}
+
+/* Актуальная цена */
+.price-current {
+  color: var(--color-price);
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.card {
+  background: var(--color-white);
+  width: 90%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  border-radius: 1rem;
+  overflow: hidden;
+
+  picture {
+    position: relative;
+    img {
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      width: 100%;
+    }
+  }
+}
+.card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-right: 1rem;
+  gap: 0.5rem;
+
+  .category {
+    letter-spacing: 0.3rem;
+  }
+
+  .card__price {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .price-current {
+      font-size: 2.2rem;
+    }
+  }
+  .card__btn{
+    width: 100%;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+  }
+  .card__btn::before{
+    position: relative;
+    content: url(../images/icon-cart.svg);
+    left: -0.5rem;
+    
+  }
+}
+
+/* Адаптив: мобильная точка 375px, десктоп 1440px */
+@media (max-width: 576px) {
+  /* мобильная вёрстка */
+
+    body{
+        padding: 2rem 0;
+    }
+
+  .card{
+    grid-template-columns: 1fr;
+    picture{
+        img{
+            aspect-ratio: 5/4;
+            object-position: center;
+        }
+    }
+  }
+  .card__body{
+    padding: 1rem;
+  }
+}
+
+
