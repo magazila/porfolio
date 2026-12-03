@@ -1,0 +1,145 @@
+@import url(../font/font.css);
+
+:root {
+  --Red: hsl(0, 78%, 62%);
+  --Cyan: hsl(180, 62%, 55%);
+  --Orange: hsl(34, 97%, 64%);
+  --Blue: hsl(212, 86%, 64%);
+
+  --Grey500: hsl(234, 12%, 34%);
+  --Grey400: hsl(212, 6%, 44%);
+  --White: hsl(0, 0%, 100%);
+
+  --main-font: "Poppins", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: var(--main-font);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  background: color-mix(in srgb, var(--Grey400) 10%, transparent);
+}
+main {
+  flex: 1;
+  height: 100%;
+}
+.container {
+  width:90%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.grid__sistems {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+  .card--1 {
+    grid-row: span 2 / span 2;
+    grid-column-start: 1;
+    grid-row-start: 2;
+    overflow: hidden;
+    --accent-color: var(--Cyan);
+  }
+
+  .card--2 {
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 1;
+    --accent-color: var(--Red);
+  }
+
+  .card--3 {
+    grid-row: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 3;
+    --accent-color: var(--Orange);
+  }
+
+  .card--4 {
+    grid-row: span 2 / span 2;
+    grid-column-start: 3;
+    grid-row-start: 2;
+    --accent-color: var(--Blue);
+  }
+  @media (width <1300px){
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+      .card {
+    grid-row: auto;
+    grid-column: auto;
+
+  }
+  }
+    @media (width <1000px){
+    grid-template-columns: 1fr;
+      .card {
+
+
+  }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--White);
+  min-height: 300px;
+  box-shadow: 0px 0px 10px 0px color-mix(in srgb, var(--Blue) 30%, transparent);
+  border-radius: 1rem;
+  padding: 2rem;
+  overflow: hidden;
+  --accent-color: var(--Red);
+  figure {
+    margin-top: auto;
+    align-self: flex-end;
+  }
+  h3 {
+    font-size: 1.2rem;
+    color: var(--Grey500);
+  }
+  .card__desk {
+    font-size: 1rem;
+    color: var(--Grey400);
+    margin: 1rem 0;
+  }
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  /* Берем локальную переменную конкретной карточки */
+  background: var(--accent-color);
+}
+.content {
+  padding: 10rem 0;
+
+  h1 {
+    text-align: center;
+    font-weight: 600;
+    font-size: 3rem;
+    margin: 2rem 0;
+  }
+  h2 {
+    text-align: center;
+    font-weight: 200;
+    font-size: 2rem;
+  }
+  .subtitle {
+    text-align: center;
+  }
+}
